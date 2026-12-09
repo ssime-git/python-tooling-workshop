@@ -159,9 +159,11 @@ git commit -m "test(services): add TaskManager integration tests"
 
 ### Partie 1 : Créer une feature branch
 
+Dans ce dépôt, le code se trouve sur `step-06-git-workflow` (`main` ne contient que de la documentation) : dans votre fork, cette branche joue le rôle de `main` pour l'exercice.
+
 ```bash
-# 1. Partir de main
-git checkout main
+# 1. Partir de step-06-git-workflow
+git checkout step-06-git-workflow
 
 # 2. Créer une branche pour ajouter une méthode
 git checkout -b feature/count-by-status
@@ -188,8 +190,9 @@ git push origin feature/count-by-status
 
 1. Aller sur GitHub
 2. Vous devriez voir "Compare & pull request"
-3. Titre : "Add task statistics method"
-4. Description :
+3. Cibler **votre propre fork** (_base repository_) avec `step-06-git-workflow` comme branche _base_ : par défaut, GitHub sélectionne le dépôt d'origine
+4. Titre : "Add task statistics method"
+5. Description :
    ```markdown
    ## Description
    Adds a new method to get statistics about tasks grouped by status.
@@ -202,7 +205,7 @@ git push origin feature/count-by-status
    - Tested manually in Python REPL
    - Works as expected
    ```
-5. Créer la PR
+6. Créer la PR
 
 ### Partie 3 : Merge
 
@@ -210,8 +213,8 @@ Une fois la PR approuvée (ou auto-appro si vous êtes seul) :
 ```bash
 # Merger sur GitHub avec le bouton "Merge"
 # Puis localement :
-git checkout main
-git pull origin main
+git checkout step-06-git-workflow
+git pull origin step-06-git-workflow
 git branch -d feature/count-by-status  # Supprimer la branche locale
 ```
 
