@@ -1,33 +1,35 @@
-# Step 06: Workflow Git professionnel
+**English** | [Français](README.fr.md)
 
-## Objectif
+# Step 06: Professional Git workflow
 
-Apprendre à utiliser Git avec un workflow de branches et pull requests.
+## Objective
 
-## Installation des dépendances
+Learn to use Git with a workflow based on branches and pull requests.
+
+## Installing the dependencies
 
 ```bash
-# Avec UV (recommandé)
+# With UV (recommended)
 uv sync
 
-# Ou méthode classique
+# Or the classic way
 python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
 ## Git branching strategy
 
-### Le problème sans branches
+### The problem without branches
 
 ```
 main → commit → commit → commit → commit
        (OK)    (OK)    (BUG!)  (FIX)
 ```
 
-❌ Si un bug est introduit, difficile de revenir en arrière
-❌ Plusieurs personnes ne peuvent pas travailler en parallèle
-❌ Pas de review avant intégration
+❌ If a bug is introduced, it is hard to roll back
+❌ Several people cannot work in parallel
+❌ No review before integration
 
-### La solution : Feature branches
+### The solution: feature branches
 
 ```
 main  → commit A ────────────→ merge feature
@@ -36,72 +38,72 @@ feature branch      commit B → commit C
                     (develop) (review)
 ```
 
-✅ Développement isolé
-✅ main reste toujours stable
-✅ Review avant merge
+✅ Isolated development
+✅ main always stays stable
+✅ Review before merge
 
-## 🔄 Workflow classique
+## 🔄 Classic workflow
 
-### 1. Créer une branche
+### 1. Create a branch
 
 ```bash
-# Depuis main
+# From main
 git checkout main
-git pull origin main  # Être à jour
+git pull origin main  # Be up to date
 
-# Créer une nouvelle branche
+# Create a new branch
 git checkout -b feature/add-delete-functionality
 ```
 
-**Convention de nommage :**
-- `feature/` : Nouvelle fonctionnalité
-- `fix/` : Correction de bug
-- `refactor/` : Refactorisation
-- `docs/` : Documentation
-- `test/` : Ajout de tests
+**Naming convention:**
+- `feature/`: New feature
+- `fix/`: Bug fix
+- `refactor/`: Refactoring
+- `docs/`: Documentation
+- `test/`: Adding tests
 
-### 2. Développer la feature
+### 2. Develop the feature
 
 ```bash
-# Modifier des fichiers
+# Edit files
 vim src/services/task_manager.py
 
-# Voir les changements
+# See the changes
 git status
 git diff
 
-# Stager les fichiers
+# Stage the files
 git add src/services/task_manager.py
 
-# Commit avec message conventionnel
+# Commit with a conventional message
 git commit -m "feat: add delete task functionality"
 ```
 
-### 3. Pousser la branche
+### 3. Push the branch
 
 ```bash
 git push origin feature/add-delete-functionality
 ```
 
-### 4. Créer une Pull Request (PR)
+### 4. Create a Pull Request (PR)
 
-Sur GitHub :
-1. Aller sur le repo
-2. Cliquer "Compare & pull request"
-3. Remplir titre et description
-4. Assigner un reviewer
-5. Créer la PR
+On GitHub:
+1. Go to the repo
+2. Click "Compare & pull request"
+3. Fill in the title and description
+4. Assign a reviewer
+5. Create the PR
 
-### 5. Review et merge
+### 5. Review and merge
 
-- Reviewer commente le code
-- Développeur fait des corrections
-- Une fois approuvé : merge dans main
-- Supprimer la branche feature
+- The reviewer comments on the code
+- The developer makes corrections
+- Once approved: merge into main
+- Delete the feature branch
 
 ## ✍️ Conventional Commits
 
-Format standard pour les messages de commit :
+Standard format for commit messages:
 
 ```
 <type>(<scope>): <description>
@@ -111,34 +113,34 @@ Format standard pour les messages de commit :
 [optional footer]
 ```
 
-### Types principaux
+### Main types
 
-| Type | Utilisation | Exemple |
+| Type | Usage | Example |
 |------|-------------|---------|
-| **feat** | Nouvelle fonctionnalité | `feat: add task deletion` |
-| **fix** | Correction de bug | `fix: handle empty task list` |
+| **feat** | New feature | `feat: add task deletion` |
+| **fix** | Bug fix | `fix: handle empty task list` |
 | **docs** | Documentation | `docs: update README with setup` |
-| **style** | Formatage (pas de changement logique) | `style: apply ruff formatting` |
-| **refactor** | Refactorisation | `refactor: extract validation logic` |
-| **test** | Ajout de tests | `test: add unit tests for TaskManager` |
-| **chore** | Tâches techniques | `chore: update dependencies` |
+| **style** | Formatting (no logic change) | `style: apply ruff formatting` |
+| **refactor** | Refactoring | `refactor: extract validation logic` |
+| **test** | Adding tests | `test: add unit tests for TaskManager` |
+| **chore** | Technical tasks | `chore: update dependencies` |
 | **perf** | Performance | `perf: optimize task search` |
 
-### Exemples concrets
+### Concrete examples
 
 ```bash
-# ✅ Bon
+# ✅ Good
 git commit -m "feat: add filter tasks by status"
 git commit -m "fix: prevent duplicate task IDs"
 git commit -m "docs: add API documentation"
 
-# ❌ Mauvais
+# ❌ Bad
 git commit -m "changes"
 git commit -m "fix stuff"
 git commit -m "WIP"
 ```
 
-### Avec scope (optionnel)
+### With a scope (optional)
 
 ```bash
 git commit -m "feat(cli): add color output to list command"
@@ -146,25 +148,27 @@ git commit -m "fix(models): handle None in task creation"
 git commit -m "test(services): add TaskManager integration tests"
 ```
 
-### Avantages
+### Benefits
 
-- 📚 Historique Git lisible
-- 🤖 Génération automatique de changelog
-- 🔍 Recherche facilitée : `git log --grep="feat"`
-- 🎯 Compréhension rapide des changements
+- 📚 Readable Git history
+- 🤖 Automatic changelog generation
+- 🔍 Easier searching: `git log --grep="feat"`
+- 🎯 Quick understanding of the changes
 
-## 🔧 Exercice pratique
+## 🔧 Practical exercise
 
-### Partie 1 : Créer une feature branch
+### Part 1: Create a feature branch
+
+In this repository, the code lives on `step-06-git-workflow` (`main` only contains documentation): in your fork, this branch plays the role of `main` for the exercise.
 
 ```bash
-# 1. Partir de main
-git checkout main
+# 1. Start from step-06-git-workflow
+git checkout step-06-git-workflow
 
-# 2. Créer une branche pour ajouter une méthode
+# 2. Create a branch to add a method
 git checkout -b feature/count-by-status
 
-# 3. Ajouter cette méthode dans TaskManager
+# 3. Add this method to TaskManager
 def get_statistics(self) -> dict:
     """Get task statistics by status."""
     return {
@@ -182,12 +186,13 @@ git commit -m "feat: add task statistics method"
 git push origin feature/count-by-status
 ```
 
-### Partie 2 : Créer une Pull Request
+### Part 2: Create a Pull Request
 
-1. Aller sur GitHub
-2. Vous devriez voir "Compare & pull request"
-3. Titre : "Add task statistics method"
-4. Description :
+1. Go to GitHub
+2. You should see "Compare & pull request"
+3. Target **your own fork** (_base repository_) with `step-06-git-workflow` as the _base_ branch: by default, GitHub selects the original repository
+4. Title: "Add task statistics method"
+5. Description:
    ```markdown
    ## Description
    Adds a new method to get statistics about tasks grouped by status.
@@ -200,31 +205,31 @@ git push origin feature/count-by-status
    - Tested manually in Python REPL
    - Works as expected
    ```
-5. Créer la PR
+6. Create the PR
 
-### Partie 3 : Merge
+### Part 3: Merge
 
-Une fois la PR approuvée (ou auto-appro si vous êtes seul) :
+Once the PR is approved (or self-approved if you are working alone):
 ```bash
-# Merger sur GitHub avec le bouton "Merge"
-# Puis localement :
-git checkout main
-git pull origin main
-git branch -d feature/count-by-status  # Supprimer la branche locale
+# Merge on GitHub with the "Merge" button
+# Then locally:
+git checkout step-06-git-workflow
+git pull origin step-06-git-workflow
+git branch -d feature/count-by-status  # Delete the local branch
 ```
 
-## 🎨 Workflow visuel
+## 🎨 Visual workflow
 
 ```
-1. main (à jour)
+1. main (up to date)
    ↓
 2. git checkout -b feature/xyz
    ↓
-3. [Développement + commits]
+3. [Development + commits]
    ↓
 4. git push origin feature/xyz
    ↓
-5. [Créer PR sur GitHub]
+5. [Create PR on GitHub]
    ↓
 6. [Review + discussions]
    ↓
@@ -233,27 +238,27 @@ git branch -d feature/count-by-status  # Supprimer la branche locale
 8. git checkout main && git pull
 ```
 
-## Bonnes pratiques
+## Best practices
 
-### À faire
+### Do
 
-- **Branches courtes :** Une feature = une branche
-- **Commits atomiques :** Un commit = un changement logique
-- **Messages clairs :** Suivre Conventional Commits
-- **Pull avant push :** Toujours sync avec main
-- **Review systématique :** Même pour vos propres projets (bon exercice)
+- **Short branches:** One feature = one branch
+- **Atomic commits:** One commit = one logical change
+- **Clear messages:** Follow Conventional Commits
+- **Pull before push:** Always sync with main
+- **Systematic review:** Even for your own projects (good practice)
 
-### ❌ À éviter
+### ❌ Avoid
 
-- Commiter directement sur main
-- Branches qui vivent des semaines
-- Messages de commit vagues : "update", "fix", "changes"
-- Commits massifs (500+ lignes)
-- Ne jamais merge main dans votre branche feature
+- Committing directly to main
+- Branches that live for weeks
+- Vague commit messages: "update", "fix", "changes"
+- Massive commits (500+ lines)
+- Never merging main into your feature branch
 
-## 🔀 Résoudre des conflits
+## 🔀 Resolving conflicts
 
-### Scénario
+### Scenario
 
 ```
 main:  A → B → C
@@ -261,9 +266,9 @@ main:  A → B → C
 feature:       D → E
 ```
 
-Si quelqu'un d'autre a merge quelque chose sur main pendant que vous travailliez :
+If someone else merged something into main while you were working:
 
-### 📊 Situation initiale
+### 📊 Initial situation
 
 ```
 main:     A ── B ── C
@@ -271,146 +276,146 @@ main:     A ── B ── C
 feature:        D ── E
 ```
 
-**Problème :** main a avancé avec le commit C, mais votre branche part de B.
+**Problem:** main has moved forward with commit C, but your branch starts from B.
 
-### Étape 1 : Mettre de côté vos changements
+### Step 1: Set your changes aside
 
 ```bash
 git stash
 ```
 
-**Ce que ça fait :**
+**What it does:**
 ```
 main:     A ── B ── C
                 ↘
 feature:        D ── E
-stash:           [vos changements non commités]
+stash:           [your uncommitted changes]
 ```
 
-### Étape 2 : Mettre à jour main
+### Step 2: Update main
 
 ```bash
 git checkout main
 git pull origin main
 ```
 
-**Ce que ça fait :**
+**What it does:**
 ```
-main:     A ── B ── C ── F  (F = nouveaux commits sur main)
+main:     A ── B ── C ── F  (F = new commits on main)
                 ↘
 feature:        D ── E
 ```
 
-### Étape 3 : Rebasé votre branche
+### Step 3: Rebase your branch
 
 ```bash
 git checkout feature/xyz
 git rebase main
 ```
 
-**Ce que ça fait :**
+**What it does:**
 ```
-Avant rebase:
+Before rebase:
 main:     A ── B ── C ── F
                 ↘
 feature:        D ── E
 
-Après rebase:
+After rebase:
 main:     A ── B ── C ── F
                            ↘
 feature:                D' ── E'
 ```
 
-**Explication simple :** Git prend vos commits D et E, les "décolle" de B, et les "recolle" après F.
+**Simple explanation:** Git takes your commits D and E, "unsticks" them from B, and "sticks" them back after F.
 
-### Étape 4 : Résoudre les conflits (si nécessaire)
+### Step 4: Resolve the conflicts (if necessary)
 
 ```bash
-# Si Git dit : CONFLICT (content): Merge conflict in fichier.py
-# Éditez le fichier pour résoudre
+# If Git says: CONFLICT (content): Merge conflict in fichier.py
+# Edit the file to resolve it
 git add fichier.py
 git rebase --continue
 ```
 
-**Exemple de conflit :**
+**Example of a conflict:**
 ```python
-<<<<<<< HEAD  (version de main)
+<<<<<<< HEAD  (version from main)
 def calculate_total(items):
     return sum(items)
 =======
-def calculate_total(items, tax=0.2):  # votre version
+def calculate_total(items, tax=0.2):  # your version
     return sum(items) * (1 + tax)
 >>>>>>> feature/xyz
 ```
 
-**Résolution :**
+**Resolution:**
 ```python
 def calculate_total(items, tax=0.2):
     return sum(items) * (1 + tax)
 ```
 
-### Étape 5 : Récupérer vos changements et pousser
+### Step 5: Get your changes back and push
 
 ```bash
-git stash pop  # Récupérer vos changements stashés
+git stash pop  # Get your stashed changes back
 git push origin feature/xyz --force-with-lease
 ```
 
-**Résultat final :**
+**Final result:**
 ```
 main:     A ── B ── C ── F
                            ↘
-feature:                D' ── E' ── [vos changements]
+feature:                D' ── E' ── [your changes]
 ```
 
 ---
 
-### 🔄 Alternative : Merge (plus simple mais historique moins propre)
+### 🔄 Alternative: Merge (simpler but with a less clean history)
 
 ```bash
 git checkout feature/xyz
 git merge main
 ```
 
-**Ce que ça fait :**
+**What it does:**
 ```
-Avant merge:
+Before merge:
 main:     A ── B ── C ── F
                 ↘
 feature:        D ── E
 
-Après merge:
+After merge:
 main:     A ── B ── C ── F
                 ↘
 feature:        D ── E ── M  (M = merge commit)
 ```
 
-**Rebase vs Merge :**
-- **Rebase :** Historique linéaire, plus propre à lire ✅
-- **Merge :** Historique exact, plus facile à comprendre ❌
+**Rebase vs Merge:**
+- **Rebase:** Linear history, cleaner to read ✅
+- **Merge:** Exact history, easier to understand ❌
 
-## 🎓 GitFlow (aperçu)
+## 🎓 GitFlow (overview)
 
-Pour de gros projets, on utilise souvent GitFlow :
+For large projects, GitFlow is often used:
 
 ```
 main (production)
   ↓
-develop (intégration)
+develop (integration)
   ↓
-feature/xyz (développement)
+feature/xyz (development)
 ```
 
-Vous verrez ça au Sprint 6 de la formation !
+You will cover this in Sprint 6 of the course!
 
-## Points de validation
+## Checklist
 
-- [ ] Vous savez créer une branche
-- [ ] Vous suivez Conventional Commits
-- [ ] Vous avez créé au moins une PR
-- [ ] Vous comprenez le workflow branches → PR → merge
+- [ ] You know how to create a branch
+- [ ] You follow Conventional Commits
+- [ ] You have created at least one PR
+- [ ] You understand the branches → PR → merge workflow
 
-## 📚 Ressources
+## 📚 Resources
 
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [GitHub Flow](https://guides.github.com/introduction/flow/)
@@ -418,12 +423,12 @@ Vous verrez ça au Sprint 6 de la formation !
 
 ## 💾 Commit
 
-Cette étape est particulière : c'est vous qui créez vos branches !
+This step is special: you are the one creating your branches!
 
-Exercice : créez une branche avec une petite amélioration de votre choix et faites une PR.
+Exercise: create a branch with a small improvement of your choice and open a PR.
 
-## Prochaine étape
+## Next step
 
-→ **Step 07: CLI avec Rich et Click**
+→ **Step 07: CLI with Rich and Click**
 
-Vous allez créer une vraie interface en ligne de commande interactive.
+You will build a real interactive command-line interface.
