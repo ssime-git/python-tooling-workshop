@@ -1,67 +1,69 @@
+**English** | [Français](README.fr.md)
+
 # Python Tooling Workshop
 
-Workshop pratique pour maîtriser les outils et bonnes pratiques Python en production.
+A hands-on workshop to master the tools and best practices of Python in production.
 
-## Comment utiliser ce workshop
+## How to use this workshop
 
-Ce workshop est organisé en **branches progressives**. Chaque branche contient une étape spécifique avec son propre README.
+This workshop is organised into **progressive branches**. Each branch contains a specific step with its own README.
 
-### Navigation entre les étapes
+### Navigating between steps
 
 ```bash
-# Voir toutes les branches disponibles
+# List all available branches
 git branch -a
 
-# Passer à une étape spécifique
+# Switch to a specific step
 git checkout step-01-structure
 
-# Voir les différences entre deux étapes
+# See the differences between two steps
 git diff step-01-structure..step-02-dependencies
 ```
 
-### Étapes du workshop
+### Workshop steps
 
-| Branche | Contenu |
+| Branch | Content |
 |---------|---------|
-| **step-01-structure** | Structure de projet Python modulaire |
-| **step-02-dependencies** | Environnements virtuels et dépendances |
-| **step-03-implementation** | Implémentation des classes POO |
-| **step-04-linting** | Linting et qualité de code avec Ruff |
-| **step-05-formatting** | Formatage automatique du code |
-| **step-06-git-workflow** | Workflow Git professionnel |
-| **step-07-cli** | Interface CLI avec Rich et Click |
+| **step-01-structure** | Modular Python project structure |
+| **step-02-dependencies** | Virtual environments and dependencies |
+| **step-03-implementation** | Implementing the OOP classes |
+| **step-04-linting** | Linting and code quality with Ruff |
+| **step-05-formatting** | Automatic code formatting |
+| **step-06-git-workflow** | Professional Git workflow |
+| **step-07-cli** | CLI with Rich and Click |
 
-### Démarrage rapide
+### Quick start
 
-1. **Choisissez votre étape** :
+1. **Choose your step**:
    ```bash
-   git checkout step-01-structure  # Pour commencer
+   git checkout step-01-structure  # To get started
    ```
 
-2. **Lisez le README** de la branche pour les instructions détaillées
+2. **Read the README** of the branch for detailed instructions
 
-3. **Suivez les exercices** pas à pas
+3. **Follow the exercises** step by step
 
-### Prérequis
+### Prerequisites
 
 - Python 3.10+
 - Git
-- [UV](https://docs.astral.sh/uv/) (recommandé) ou pip/venv
-- Un éditeur de code (VSCode recommandé)
+- [UV](https://docs.astral.sh/uv/) (recommended) or pip/venv
+- A code editor (VSCode recommended)
 
-### Installation des dépendances (à partir de step-02)
+### Installing the dependencies (from step-02 onwards)
 
 ```bash
-# Avec UV (recommandé)
+# With UV (recommended)
 uv sync
 
-# Ou méthode classique
+# Or the classic way
 python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
-### Pour les formateurs
+### For trainers
 
-Voir [docs/masterclass_plan.md](./docs/masterclass_plan.md) pour le plan détaillé de la formation.
+See [docs/masterclass_plan.md](./docs/masterclass_plan.md) for the detailed training plan.
 
 
-**Commencez par :** `git checkout step-01-structure`
+**Start with:** `git checkout step-01-structure`
